@@ -37,7 +37,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-base text-copy-primary">
         <ClerkProvider
-          ui={{ ClerkUI: ui.ClerkUI }}
+          ui={ui}
           appearance={clerkAppearance}
         >
           {children}

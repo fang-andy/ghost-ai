@@ -7,12 +7,12 @@ const isPublicRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(
-  (auth, request) => {
+  async (auth, request) => {
     if (isPublicRoute(request)) {
       return;
     }
 
-    auth.protect();
+    await auth.protect();
   },
   {
     signInUrl: process.env.NEXT_PUBLIC_CLERK_SIGN_IN_URL ?? "/sign-in",
