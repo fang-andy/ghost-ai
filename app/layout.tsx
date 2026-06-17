@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { ClerkProvider } from "@clerk/nextjs";
+import { ui } from "@clerk/ui";
 import "./globals.css";
+
+import { clerkAppearance } from "@/lib/clerk";
 
 const geistSans = localFont({
   src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
@@ -32,7 +36,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-base text-copy-primary">
-        {children}
+        <ClerkProvider
+          ui={{ ClerkUI: ui.ClerkUI }}
+          appearance={clerkAppearance}
+        >
+          {children}
+        </ClerkProvider>
       </body>
     </html>
   );
